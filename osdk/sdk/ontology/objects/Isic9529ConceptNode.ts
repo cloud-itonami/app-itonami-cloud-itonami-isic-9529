@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairIntake } from './RepairIntake.js';
-import type { HallmarkScreening } from './HallmarkScreening.js';
+import type { Isic9529SchemeEntry } from './Isic9529SchemeEntry.js';
+import type { Isic9529CrosswalkEdge } from './Isic9529CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryAssessment {
+export namespace Isic9529ConceptNode {
   export type PropertyKeys =
-    | 'assessmentId'
-    | 'assessmentTimestamp'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hallmarkRequired'
-    | 'intakeId'
-    | 'jurisdiction'
-    | 'regulatoryNotes'
-    | 'safetyCompliant'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly intakeRecord: $SingleLinkAccessor<RepairIntake>;
-    readonly screenings: HallmarkScreening.ObjectSet;
+    readonly crosswalkEdges: Isic9529CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9529SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +91,33 @@ export namespace RegulatoryAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'HallmarkRequired'
+     *   display name: 'HierarchyDepth'
      */
-    readonly hallmarkRequired: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Jurisdiction'
+     *   display name: 'ParentConceptCode'
      */
-    readonly jurisdiction: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulatoryNotes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regulatoryNotes: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyCompliant'
+     *   display name: 'SchemeEntryId'
      */
-    readonly safetyCompliant: $PropType['boolean'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace RegulatoryAssessment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryAssessment, RegulatoryAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9529ConceptNode, Isic9529ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAssessment.Props = keyof RegulatoryAssessment.Props,
-  > = $Osdk.Instance<RegulatoryAssessment, OPTIONS, K>;
+    K extends keyof Isic9529ConceptNode.Props = keyof Isic9529ConceptNode.Props,
+  > = $Osdk.Instance<Isic9529ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAssessment.Props = keyof RegulatoryAssessment.Props,
+    K extends keyof Isic9529ConceptNode.Props = keyof Isic9529ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryAssessment extends $ObjectTypeDefinition {
+export interface Isic9529ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryAssessment';
-  primaryKeyApiName: 'assessmentId';
+  apiName: 'Isic9529ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryAssessment.ObjectSet;
-    props: RegulatoryAssessment.Props;
-    linksType: RegulatoryAssessment.Links;
-    strictProps: RegulatoryAssessment.StrictProps;
-    requiredProps: 'assessmentId';
-    apiName: 'RegulatoryAssessment';
-    description: 'Per-jurisdiction consumer-product-safety and precious-metal hallmark-integrity regulatory evaluation for a repair item.';
-    displayName: 'Regulatory Assessment';
+    objectSet: Isic9529ConceptNode.ObjectSet;
+    props: Isic9529ConceptNode.Props;
+    linksType: Isic9529ConceptNode.Links;
+    strictProps: Isic9529ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic9529ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-9529 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +169,43 @@ export interface RegulatoryAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakeRecord: $ObjectMetadata.Link<RepairIntake, false>;
-      screenings: $ObjectMetadata.Link<HallmarkScreening, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic9529CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic9529SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalLabel'
        */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +233,33 @@ export interface RegulatoryAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HallmarkRequired'
+       *   display name: 'HierarchyDepth'
        */
-      hallmarkRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Jurisdiction'
+       *   display name: 'ParentConceptCode'
        */
-      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulatoryNotes'
+       *   display name: 'RepositoryAnchorId'
        */
-      regulatoryNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyCompliant'
+       *   display name: 'SchemeEntryId'
        */
-      safetyCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface RegulatoryAssessment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryAssessment';
+    rid: 'ri.Isic9529ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryAssessment = {
+export const Isic9529ConceptNode = {
   type: 'object',
-  apiName: 'RegulatoryAssessment',
+  apiName: 'Isic9529ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryAssessment',
+    rid: 'ri.Isic9529ConceptNode',
   },
-} satisfies RegulatoryAssessment & { internalDoNotUseMetadata: { rid: string } } as RegulatoryAssessment;
+} satisfies Isic9529ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic9529ConceptNode;

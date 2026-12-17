@@ -1,23 +1,16 @@
-export {
-  activateShopGovernor,
-  advanceRepairPhase,
-  authorizeItemReturn,
-  conductHallmarkScreening,
-  performRegulatoryAssessment,
-  registerRepairIntake,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  HallmarkScreening,
-  ItemReturn,
-  RegulatoryAssessment,
-  RepairIntake,
-  RepairOperation,
-  RepairShopGovernor,
+  RepositoryAnchor,
+  Isic9529ConceptNode,
+  Isic9529CrosswalkEdge,
+  Isic9529Receipt,
+  Isic9529SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

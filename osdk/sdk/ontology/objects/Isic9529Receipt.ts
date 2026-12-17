@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAssessment } from './RegulatoryAssessment.js';
+import type { Isic9529SchemeEntry } from './Isic9529SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HallmarkScreening {
+export namespace Isic9529Receipt {
   export type PropertyKeys =
-    | 'assessmentId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hallmarkGrade'
-    | 'hallmarkPresent'
-    | 'integrityScore'
-    | 'screeningId'
-    | 'screeningResult'
-    | 'screeningTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessmentRecord: $SingleLinkAccessor<RegulatoryAssessment>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9529SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +70,39 @@ export namespace HallmarkScreening {
     /**
      *   property status: active
      *
-     *   display name: 'HallmarkGrade'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hallmarkGrade: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HallmarkPresent'
+     *   display name: 'ReceiptId'
      */
-    readonly hallmarkPresent: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IntegrityScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly integrityScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningId'
+     *   display name: 'RootCid'
      */
-    readonly screeningId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningResult'
+     *   display name: 'SchemeEntryId'
      */
-    readonly screeningResult: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningTimestamp'
+     *   display name: 'StorageBackend'
      */
-    readonly screeningTimestamp: $PropType['timestamp'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace HallmarkScreening {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HallmarkScreening, HallmarkScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9529Receipt, Isic9529Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HallmarkScreening.Props = keyof HallmarkScreening.Props,
-  > = $Osdk.Instance<HallmarkScreening, OPTIONS, K>;
+    K extends keyof Isic9529Receipt.Props = keyof Isic9529Receipt.Props,
+  > = $Osdk.Instance<Isic9529Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HallmarkScreening.Props = keyof HallmarkScreening.Props,
+    K extends keyof Isic9529Receipt.Props = keyof Isic9529Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HallmarkScreening extends $ObjectTypeDefinition {
+export interface Isic9529Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HallmarkScreening';
-  primaryKeyApiName: 'screeningId';
+  apiName: 'Isic9529Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HallmarkScreening.ObjectSet;
-    props: HallmarkScreening.Props;
-    linksType: HallmarkScreening.Links;
-    strictProps: HallmarkScreening.StrictProps;
-    requiredProps: 'screeningId';
-    apiName: 'HallmarkScreening';
-    description: 'Post-repair screening to verify precious metal hallmark integrity and compliance.';
-    displayName: 'Hallmark Integrity Screening';
+    objectSet: Isic9529Receipt.ObjectSet;
+    props: Isic9529Receipt.Props;
+    linksType: Isic9529Receipt.Links;
+    strictProps: Isic9529Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9529Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9529.';
+    displayName: 'ISIC-9529 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface HallmarkScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessmentRecord: $ObjectMetadata.Link<RegulatoryAssessment, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9529SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'screeningId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +205,39 @@ export interface HallmarkScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HallmarkGrade'
+       *   display name: 'OntologyVerificationState'
        */
-      hallmarkGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HallmarkPresent'
+       *   display name: 'ReceiptId'
        */
-      hallmarkPresent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntegrityScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      integrityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningId'
+       *   display name: 'RootCid'
        */
-      screeningId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningResult'
+       *   display name: 'SchemeEntryId'
        */
-      screeningResult: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningTimestamp'
+       *   display name: 'StorageBackend'
        */
-      screeningTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface HallmarkScreening extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HallmarkScreening';
+    rid: 'ri.Isic9529Receipt';
     status: 'ACTIVE';
-    titleProperty: 'screeningId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HallmarkScreening = {
+export const Isic9529Receipt = {
   type: 'object',
-  apiName: 'HallmarkScreening',
+  apiName: 'Isic9529Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'screeningId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HallmarkScreening',
+    rid: 'ri.Isic9529Receipt',
   },
-} satisfies HallmarkScreening & { internalDoNotUseMetadata: { rid: string } } as HallmarkScreening;
+} satisfies Isic9529Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9529Receipt;
